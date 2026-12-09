@@ -49,20 +49,27 @@ The installer may prompt you to initialize conda for your shell; do this, and th
 **To create the [astropy](https://www.astropy.org) environment:**
 
 ```console
-$ mamba create --channel conda-forge  --name astropy python
+$ mamba create --channel conda-forge --name astropy python=3.12 scipy matplotlib astropy sep ccdproc astroquery notebook
 $ mamba activate astropy
-$ mamba install --channel conda-forge scipy matplotlib
 ```
+
+This installs [astropy](https://www.astropy.org), [SciPy](https://scipy.org), [Matplotlib](https://matplotlib.org), [ccdproc](https://ccdproc.readthedocs.io), [astroquery](https://astroquery.readthedocs.io), Source Extractor in Python ([sep](https://sep.readthedocs.io)) and [Jupyter Notebook](#jupyter-notebook).  Python is held at version 3.12 because some of these packages do not yet work with the newest Python.
 
 To activate the `astropy` environment in the future (for example, if you have just opened a new Terminal window), type `mamba activate astropy`
 
-## Jupyter Notebook
-[Jupyter Notebook](https://jupyter.org) lets you run Python interactively in your web browser.  **To install it** into the `astropy` environment:
+**If you created the `astropy` environment from an earlier version of this guide**, it is missing some of these packages and may have a newer Python.  Replace it with:
 
 ```console
+$ mamba deactivate
+$ mamba remove --name astropy --all
+$ mamba create --channel conda-forge --name astropy python=3.12 scipy matplotlib astropy sep ccdproc astroquery notebook
 $ mamba activate astropy
-$ mamba install --channel conda-forge notebook
 ```
+
+Removing the environment deletes only the software installed in it, not your notebooks or other files.  Then reinstall PyRAF and pyds9 as described in [IRAF and PyRAF](#iraf-and-pyraf).
+
+## Jupyter Notebook
+[Jupyter Notebook](https://jupyter.org) lets you run Python interactively in your web browser.  It was installed into the `astropy` environment along with the other packages above.
 
 **To launch Jupyter Notebook**, open Terminal and do:
 
