@@ -133,6 +133,12 @@ $ mamba activate astropy
 $ pip install pyraf pyds9
 ```
 
+PyRAF also needs to know where IRAF is installed.  **To tell it**, run this once, then close and re-open Terminal:
+
+```console
+$ echo "export iraf=$(brew --prefix)/opt/iraf/libexec/" >> ~/.zshrc
+```
+
 To launch IRAF type `ecl`.  To launch PyRAF, activate the `astropy` environment and type `pyraf`.  Start __DS9__ before displaying images from IRAF or PyRAF.
 
 ## Opening apps from unidentified developers
